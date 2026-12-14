@@ -1,4 +1,4 @@
-# Vantage视频剪辑Skill
+# Vantage的视频剪辑Skill
 
 把已有的口播视频，剪成带真人融合、图形解释和音效的精剪视频。
 
@@ -23,7 +23,7 @@ git clone https://github.com/Aiysae/vantage-video-editing.git ~/.codex/skills/va
 
 然后把视频交给 AI，说：
 
-> 使用 Vantage视频剪辑Skill，剪辑这个口播视频。保留原声，按内容加入人物后大字、数据动画和录屏演示，交付竖屏成片、封面与源工程。先给我看剪辑脚本。
+> 使用 Vantage的视频剪辑Skill，剪辑这个口播视频。保留原声，按内容加入人物后大字、数据动画和录屏演示，交付竖屏成片、封面与源工程。先给我看剪辑脚本。
 
 也可以把仓库交给支持读取文件、运行代码的 AI，直接让它读取 [SKILL.md](SKILL.md) 开始工作。
 
