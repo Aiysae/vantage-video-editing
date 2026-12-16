@@ -1,4 +1,4 @@
-/* fusion-lib.js —— 主路线（真人融合）通用工具层：场景显隐、融合进出、人物让位头像气泡、图标卡、章节导航、keep 模式字幕。
+/* fusion-lib.js —— 主路线（真人融合）通用工具层：场景显隐、融合进出、人物让位头像气泡、图标卡、keep 模式字幕。
  * 页面需提供：#livewrap #bgworld #personwrap>#personinner #hud #navl #l5；window.SUBS=[[in,out,cn,en],...]；window.CHAPTERS=[章节名...]。
  * 首次在 2026-10-03《买的是AI，还是安心》中使用。 */
 (function () {
@@ -90,16 +90,8 @@
     if (o.width) { e.style.width = o.width + "px"; e.style.textAlign = o.align || "left"; }
     return e;
   };
-  // 章节导航：顶部横排，只显示当前 ±1
-  const CH = window.CHAPTERS || [];
-  L.nav = function (idx, a, b, o = {}) {
-    const items = [], lo = Math.max(0, idx - 1), hi = Math.min(CH.length - 1, idx + 1);
-    const n = MU.el("div", "mu-nav h", L.$(o.layer || "navl"), null, { left: "48px", top: "64px" });
-    for (let i = lo; i <= hi; i++) MU.el("div", "mu-nav-item" + (i === idx ? " on" : ""), n, `<span class="dot"></span><b>${String(i + 1).padStart(2, "0")}</b>${CH[i]}`);
-    L.tl.set(n, { autoAlpha: 0 }, 0); MU.A.in(L.tl, n, a, { from: "down" }); if (b) MU.A.out(L.tl, n, b - 0.3);
-    L.s(a + 0.05, "click");
-    return n;
-  };
+  // 兼容旧模板，不挂载导航节点，也不触发多余的提示音。
+  L.nav = function () { return document.createElement("div"); };
 
   // ---------- 字幕（keep：原剪映字幕文字＋时间；仿“口播-简约通用字幕”宋体白字投影） ----------
   L.subs = function (host) {

@@ -38,7 +38,8 @@
   const chip = (p, o) => { const icon = { ok: "✓", err: "✕", key: "!", plain: "•" }[o.kind || "plain"];
     return place(el("div", "mu-chip mu-abs " + (o.kind || ""), p, `<i data-text-decor>${icon}</i>${o.text}`), o); };
   function chapterNav(p, o) {
-    const n = place(el("div", "mu-nav" + (o.orient === "h" ? " h" : ""), p), o);
+    // 兼容旧模板的动画引用，导航节点不进画面。
+    const n = document.createElement("div");
     o.items.forEach((t, i) => el("div", "mu-nav-item" + (i === o.active ? " on" : ""), n,
       `<span class="dot"></span><b>${String(i + 1).padStart(2, "0")}</b>${t}`));
     return n;
@@ -46,7 +47,7 @@
   const giant = (p, o) => { const g = place(el("div", "mu-giant" + (o.number ? " num" : ""), p, o.html || o.text), o); g.setAttribute("data-layout-allow-overlap", ""); g.setAttribute("data-layout-allow-occlusion", ""); return g; };
   function paper(p, o) {
     const d = place(el("div", "mu-paper", p), o);
-    el("div", "mu-paper-head", d, `<span>${o.title || ""}</span>${o.badge ? `<span class="mu-badge">${o.badge}</span>` : ""}`);
+    el("div", "mu-paper-head", d, `<span>${o.title || ""}</span>`);
     (o.blocks || [{ h: null, lines: 6 }]).forEach((b) => {
       if (b.h) el("div", "mu-paper-h", d, b.h);
       for (let i = 0; i < b.lines; i++) {

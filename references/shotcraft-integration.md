@@ -2,14 +2,14 @@
 
 入口是 `vantage-video-editing`。它负责口播理解、整片节奏、真人融合、声音与交付；Shotcraft 提供选镜、动作配方和参考实现。使用某张卡时读取对应资源即可，无需启动上游完整的产品宣传片流程。
 
-## 资源与查询
-
 可选安装（在技能的同级目录执行）：
 
 ```bash
 git clone https://github.com/Vincentwei1021/video-shotcraft.git
 git -C video-shotcraft checkout 1266a3ec4831289c4d893d42dd5102723658039a
 ```
+
+## 资源与查询
 
 上游目录：相对本文件 `../../video-shotcraft/`。来源为 `https://github.com/Vincentwei1021/video-shotcraft`，本次固定提交 `1266a3ec4831289c4d893d42dd5102723658039a`。保留上游 LICENSE、素材许可与署名文件，原库保持独立；项目复制实际用到的源码、依赖和素材，记录来源与修改。
 
@@ -57,17 +57,19 @@ storyboard 示例（时间、语义和音效仍用原字段）：
   "shotcraft": {
     "card": "title-demote-to-label",
     "style": "title-demote-to-label",
-    "implementation": "hyperframes-adapt",
+    "implementation": "remotion-native",
     "source": "demos/typography/title-demote-to-label/TitleDemoteToLabel.tsx"
   }
 }
 ```
 
-## 两种制作入口
+## Remotion 制作入口
 
-**HyperFrames 适配**：适合普通文字、卡片、路径、计数和轻量运镜。先复用 MU / KX / FX，再按准确源码补齐本镜头需要的关键动作。保留阶段顺序、缓动、遮罩时机、主次关系；允许因口播拉长阅读停留，避免整体倍速压缩。写明适配差异，不把“借用了名字”算作该配方的实现。
+**原生组件（默认 `remotion-native`）**：普通文字、卡片、路径和复杂透视都由 Remotion 整片主时间线调度。复制准确 TSX 及递归 import 的共享组件、纹理、字体到项目，统一包版本；替换内容与品牌后用 Sequence 挂载。保留阶段顺序、关键时值、缓动、遮罩和主次关系；按口播延长阅读停留，记录适配差异。Sequence 内帧从局部零开始，跨镜对象使用明确传入的全局帧，避免重复偏移。旧 MU/KX/FX 的模式仍可选用，按本片需要实现为帧驱动 React/SVG。
 
-**Remotion 分镜素材**：复杂透视、空间相机、逐帧绘制或专用组件优先保留上游实现。复制准确 TSX 及递归 import 的共享组件、纹理、字体到本项目，按上游依赖版本配置；替换内容与品牌后独立渲染。主片以本地 `<video>` 加入对应 `data-start/data-duration/data-media-start`，声音仍归主片统一混音。渲后检查首中尾、接缝、真实素材纹理和时长映射。不得把 Gallery 预览直接当作本片定制成品。
+**预渲染素材（按需 `remotion-clip`）**：仅当依赖隔离、渲染成本或素材复用需要时独立渲染。成片通过 Sequence + OffthreadVideo 按明确起点和持续帧数接入，声音仍归主片统一混音。渲后检查首中尾、接缝、真实素材纹理和时长映射。不得把 Gallery 预览直接作为本片定制成品。
+
+历史 `hyperframes-adapt` 记录与旧工程继续保留；新项目默认不再走 HTML/GSAP 主片。清单的 `preferred_implementation` 统一指向原生 Remotion，仅表示制作路线，不改变已有验证记录，也不代表150个样式已在新引擎和每种画幅下逐一验证。
 
 使用整幅背景的镜头放在 graphic 层；需要 behind/front 分层时输出可拆图层或真正带 alpha 的素材，并在渲染产物上确认透明支持。黑底 MP4 不能充当透明人物前景。
 

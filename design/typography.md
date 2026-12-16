@@ -22,14 +22,14 @@
 
 ### 字体文件
 
-渲染前把字体放进项目 `fonts/` 并用 `@font-face` 本地加载（渲染时不得走网络）。推荐（均可商用，需用户同意下载后放入 `components/fonts/`）：
+渲染前把字体放进项目 `public/fonts/` 并用 `@font-face` 本地加载（渲染时不得走网络）。推荐（均可商用，需用户同意下载后放入 `components/fonts/`）：
 
 - **Noto Sans SC**（SIL OFL）：Black 900 做 display，Regular/Medium/Bold 做 UI。首选，许可最干净。
 - 备选：阿里巴巴普惠体 3.0 Black、HarmonyOS Sans SC Black（各自的免费商用许可，使用前确认许可文本）。
 
-`components/fonts/` 已放入 Noto Sans SC Black / Bold / Medium / Regular（SIL OFL 1.1，来源 github.com/notofonts/noto-cjk，2026-10-03）。`scripts/new_project.sh` 会复制并生成 `fonts.css`。若在其他机器缺字体文件，回退系统字体并在报告中写明“巨字字重未达标”。
+`components/fonts/` 已放入 Noto Sans SC Black / Bold / Medium / Regular（SIL OFL 1.1，来源 github.com/notofonts/noto-cjk，2026-10-03）。`scripts/new_project.sh` 会复制字体与许可到 `public/fonts/`，由模板用 staticFile + @font-face 加载。若在其他机器缺字体文件，回退系统字体并在报告中写明“巨字字重未达标”。
 
-### 字号下限（用户 2026-10-04 反馈：左上小标题、章节导航太小看不清）
+### 字号下限
 
 横屏 1920 宽的画面在手机上竖着看会缩到约 1/5，20px 只剩约 4pt。规则：**放出来就要看得清，看不清就不放。**
 
@@ -37,14 +37,14 @@
 |---|---|---|
 | 一级（图形标题） | 72px | 72px |
 | 二级（卡片标题、HUD 标题、清单标题） | 44px | 48px |
-| 三级（章节导航、胶囊、清单项、正文） | 36px | 38px |
-| 辅助（副标题、图表标签、来源、英文字幕） | 32px | 30px |
+| 三级（清单项、正文） | 36px | 38px |
+| 辅助（图表标签、英文字幕） | 32px | 30px |
 | **任何可读文字的下限** | **32px** | **30px** |
 
 - 计算的是**最终渲染尺寸**：被缩小的元素（缩进角落的大字、缩小的卡片、录屏推近前的界面）按缩放后算。大字缩进 HUD 时，最终也要达到二级标题尺寸。
-- 信息放不下时，**删字、拆成两屏或换成图标**，不要缩小字号。章节导航只显示当前项 ±1 项。
-- 纯装饰的小字（背景纹理、英文角标、图标符号）加 `data-text-decor` 豁免检查，但它们不能承载必须读懂的信息。
-- 交付前必须跑 `node scripts/text_size_audit.mjs <项目>/index.html`，有低于下限的可见文字就改。
+- 信息放不下时，**删字、拆成两屏或换成图标**，不要缩小字号。
+- 不加任何抬头小标签、英文角标或来源小贴片；保留正文主信息、关键数据及底部口播字幕。
+- 新 Remotion 工程在实际静帧和成片中检查字号、缩放/透视及小窗可读性，有低于下限的可见文字就改。`text_size_audit.mjs` 仅用于旧 HTML 工程。
 
 ### 巨字排版
 

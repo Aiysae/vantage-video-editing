@@ -1,4 +1,4 @@
 interface:
   display_name: "Vantage的视频剪辑Skill"
-  short_description: "把口播剪成带真人融合、数据动画与录屏演示的横竖屏视频，交付成片和源工程"
-  default_prompt: "使用 $vantage-video-editing，把我的口播视频按语义设计分镜，加入真人融合、图形解释与音效，交付视频、封面、字幕与源工程。"
+  short_description: "按文案导演口播，主动找图找视频、创作写实场景与动效，画面不加抬头小标签"
+  default_prompt: "使用 $vantage-video-editing，从原声出发为全片安排视觉和声音。主动找图找视频，按口播需要直接生成场景图片、视频或原创动画。保留人的表情和停顿；不要添加任何抬头小标签、角标、章节导航或来源贴片。来源记入工程。用音乐与材质音效配合动作和口播，导出并回看整片。"

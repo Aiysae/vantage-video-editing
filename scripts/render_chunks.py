@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""分段渲染长片（16GB 内存的机器上，整片一次渲染会在约 4800 帧后内存抖动、卡死）。
+"""仅维护旧 HyperFrames 工程；新 Remotion 工程使用 references/remotion-workflow.md 的全局帧范围渲染。
+分段渲染长片（16GB 内存的机器上，整片一次渲染会在约 4800 帧后内存抖动、卡死）。
 把 index.html 切成每段 N 秒的 chunkK.html（视频 data-media-start 加偏移、去掉 <audio>、用显式 seek 包一层时间线），
 逐段 `hyperframes render -c`，最后无损拼接。声音另做（vo+sfx+bgm 混音），拼接后再 mux。
 用法: render_chunks.py <project_dir> <out.mp4> [--len 64] [--workers 2] [--tmp 外置盘临时目录] [--only 0,3]
@@ -15,7 +16,7 @@ ap.add_argument("--workers", default="2"); ap.add_argument("--tmp"); ap.add_argu
 a = ap.parse_args(); P = Path(a.proj).resolve(); src = (P / "index.html").read_text()
 m = re.search(r'data-composition-id="([^"]+)"[^>]*data-duration="([\d.]+)"', src); cid, T = m.group(1), float(m.group(2))
 hf = os.environ.get("HYPERFRAMES") or shutil.which("hyperframes") or next(iter(sorted(Path.home().glob(".npm/_npx/*/node_modules/.bin/hyperframes"))), None)
-env = dict(os.environ); 
+env = dict(os.environ);
 if a.tmp: env["TMPDIR"] = a.tmp.rstrip("/") + "/"
 outdir = Path(a.out).resolve().parent / "chunks"; outdir.mkdir(exist_ok=True)
 offs = []; o = 0.0

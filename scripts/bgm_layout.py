@@ -5,6 +5,7 @@
 选曲规则见 sound/bgm/rotation.json；--mark-used 记录本次用曲，下一条视频优先换另一首。"""
 import argparse, json, subprocess
 from pathlib import Path
+from asset_index import dump
 import numpy as np, soundfile as sf
 SR = 48000; BGM = Path(__file__).resolve().parent.parent / "sound/bgm"
 ap = argparse.ArgumentParser()
@@ -12,7 +13,10 @@ ap.add_argument("track"); ap.add_argument("voice"); ap.add_argument("dur", type=
 ap.add_argument("--rel", type=float, default=-15.5); ap.add_argument("--start", type=float)
 ap.add_argument("--no-lift", action="store_true"); ap.add_argument("--mark-used", action="store_true")
 a = ap.parse_args()
-rot = json.loads((BGM / "rotation.json").read_text())
+catalog = BGM / "rotation.json"
+rotation = (Path.home() / ".codex/skills/vantage-video-editing/sound/bgm/rotation.json"
+            if any(parent.suffix == ".app" for parent in BGM.parents) else catalog)
+rot = json.loads((rotation if rotation.is_file() else catalog).read_text())
 meta = rot["tracks"].get(a.track)
 path = BGM / meta["file"] if meta else Path(a.track)
 start = a.start if a.start is not None else (meta or {}).get("start_at_s", 0)
@@ -50,4 +54,5 @@ env[:fi] *= np.linspace(0, 1, fi); env[-fo:] *= np.linspace(1, 0, fo)
 sf.write(a.out, out * env[:, None], SR, subtype="PCM_24")
 print(f"bgm {path.name} from {start}s, {a.rel} dB vs voice ({vref:.1f} dBFS) -> {a.out}")
 if a.mark_used and meta:
-    rot["last_used"] = a.track; (BGM / "rotation.json").write_text(json.dumps(rot, ensure_ascii=False, indent=2))
+    rot["last_used"] = a.track
+    dump(rotation, rot)

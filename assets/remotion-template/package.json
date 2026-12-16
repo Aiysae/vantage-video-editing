@@ -1,0 +1,20 @@
+{
+  "name": "vantage-video-editing-project",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/main.tsx",
+    "check": "tsc --noEmit",
+    "still": "remotion still src/main.tsx MotionUpgrade",
+    "render": "remotion render src/main.tsx MotionUpgrade out/picture.mp4 --codec=h264 --crf=18 --concurrency=2 --muted"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.519",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.519"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.3",
+    "typescript": "5.6.3"
+  }
+}

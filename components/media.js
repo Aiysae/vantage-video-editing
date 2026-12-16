@@ -1,12 +1,12 @@
 /* media.js —— 真实素材（录屏 / 截图 / 视频）的展示层。依赖 GSAP、kit.js（MU）、icons.js。
  * 组件：
- *   MU.media.window(parent, o)   带标题栏的媒体小窗（浏览器/应用窗口外观），返回 {el, view, zoom}
+ *   MU.media.window(parent, o)   纯媒体小窗（无标题、无来源角标），返回 {el, view, zoom}
  *   MU.media.video(view, o)      在窗口里放一段视频（HyperFrames 时间轴管理播放；窗口本身不能带 data-start）
  *   MU.media.image(view, o)      在窗口里放截图（可慢速滚动长截图）
  *   MU.media.cursor(tl, zoom, rec, o)    按录屏 events.json 叠加放大光标 + 点击波纹（Claude 录屏时记录的真实轨迹）
  *   MU.media.autoZoom(tl, zoom, keys, o) 跟随点击推近 / 平移 / 拉回（Screen Studio 式）
  *   MU.media.steps(parent, o) + stepsSync(tl, list, rec, o)  与录屏步骤同步的清单：已完成 ✓ / 当前高亮 / 未到暗
- *   MU.media.progress(parent, o) 顶部分段章节进度条（当前段高亮）
+ *   MU.media.progress(parent, o) 旧模板兼容，进度条不挂载
  * 时间换算：comp 时间 = o.at + (rec 时间 - o.mediaStart)。
  */
 (function () {
@@ -39,13 +39,9 @@
   const media = {};
   media.window = function (parent, o) {
     const w = el("div", "mm-win", parent, null, { left: px(o.x), top: px(o.y), width: px(o.w), height: px(o.h) });
-    const bar = el("div", "mm-bar", w, "<i></i><i></i><i></i>");
-    const icon = o.brand && window.MU_ICONS ? window.MU_ICONS.brands[o.brand]?.svg.replace("<svg ", '<svg fill="#e9ecf1" ') || "" : "";
-    if (o.url || o.title) el("div", "mm-url", bar, icon + (o.url || o.title));
-    const view = el("div", "mm-view", w, null, { top: "44px" });
+    const view = el("div", "mm-view", w, null, { top: "0px" });
     const zoom = el("div", "mm-zoom", view, null, { width: "100%", height: "100%" });
-    if (o.source) el("div", "mm-src", w, o.source);
-    return { el: w, view, zoom, w: o.w, h: o.h - 44 };
+    return { el: w, view, zoom, w: o.w, h: o.h };
   };
   // 推荐：在 HTML 里静态写好 <video id=... class="clip" data-start data-duration data-media-start muted playsinline>（便于渲染器预抽帧），这里传 o.el 移入窗口
   media.video = function (win, o) {
@@ -102,7 +98,7 @@
     });
   };
   media.progress = function (parent, o) {
-    const bar = el("div", "mm-prog", parent, null, o.style || {});
+    const bar = document.createElement("div");
     bar.segs = o.items.map((t, i) => el("div", i === o.active ? "on" : "", bar, t, { flex: o.weights?.[i] || 1 }));
     return bar;
   };

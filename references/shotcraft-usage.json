@@ -14,7 +14,7 @@
   },
   "conventions": {
     "paths": "Paths on each style are relative to source.root; source.root is relative to this JSON.",
-    "preferred_implementation": "A suggested production route, not a claim of completed adaptation.",
+    "preferred_implementation": "Default production route for new Remotion projects; remotion-clip remains optional. This does not claim completed adaptation or change historical validation.",
     "validation": "reference-only: source reference; adapted: project authored; rendered: output reviewed for the recorded layout and project only.",
     "source_selection": "recipe-alternatives requires choosing and recording the actual implementation before production."
   },
@@ -36,12 +36,14 @@
       ],
       "preview": "gallery/media/assemble-then-type-flyin.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -59,12 +61,14 @@
       ],
       "preview": "gallery/media/aurora-bloom-bg-flip.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -85,12 +89,14 @@
       ],
       "preview": "gallery/media/autolayout-gap-dial.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -107,12 +113,14 @@
       ],
       "preview": "gallery/media/avatar-bracket-carousel.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -131,12 +139,14 @@
       ],
       "preview": "gallery/media/basic-3d-scene.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -153,12 +163,14 @@
       ],
       "preview": "gallery/media/paparazzi-flash.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -176,12 +188,14 @@
       ],
       "preview": "gallery/media/beat-step-list-theme-cycle.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -199,12 +213,14 @@
       ],
       "preview": "gallery/media/before-after-slider-scrub.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "hyperframes-adapt",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -225,12 +241,14 @@
       ],
       "preview": "gallery/media/bezier-source-converge-merge.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "hyperframes-adapt",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -248,12 +266,14 @@
       ],
       "preview": "gallery/media/blur-slide.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "hyperframes-adapt",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -271,12 +291,14 @@
       ],
       "preview": "gallery/media/bottom-push-stack-wipe.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -294,12 +316,14 @@
       ],
       "preview": "gallery/media/brace-expand.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "hyperframes-adapt",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -319,12 +343,14 @@
       ],
       "preview": "gallery/media/brand-frame-snap.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -342,12 +368,14 @@
       ],
       "preview": "gallery/media/brand-ink-open.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -365,12 +393,14 @@
       ],
       "preview": "gallery/media/panel-to-canvas.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -388,12 +418,14 @@
       ],
       "preview": "gallery/media/diagram-cascade.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "hyperframes-adapt",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -413,12 +445,14 @@
       ],
       "preview": "gallery/media/card-flip-reveal.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -438,12 +472,14 @@
       ],
       "preview": "gallery/media/card-flock-tumble.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -462,12 +498,14 @@
       ],
       "preview": "gallery/media/card-stack.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "hyperframes-adapt",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -484,12 +522,14 @@
       ],
       "preview": "gallery/media/carousel-3d.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -509,12 +549,14 @@
       ],
       "preview": "gallery/media/oscilloscope-stream.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -534,12 +576,14 @@
       ],
       "preview": "gallery/media/unit-dot-swarm-regroup.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "hyperframes-adapt",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -559,12 +603,14 @@
       ],
       "preview": "gallery/media/axis-rescale-shock.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -583,12 +629,14 @@
       ],
       "preview": "gallery/media/chip-grid-single-select-blackout.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -606,12 +654,14 @@
       ],
       "preview": "gallery/media/circle-match-iris.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "hyperframes-adapt",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -629,12 +679,14 @@
       ],
       "preview": "gallery/media/cloner-depth-echo.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -651,12 +703,14 @@
       ],
       "preview": "gallery/media/cast-ensemble.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -673,12 +727,14 @@
       ],
       "preview": "gallery/media/countdown-arc-scatter.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "hyperframes-adapt",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -695,12 +751,14 @@
       ],
       "preview": "gallery/media/crane-rise-reveal.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -718,12 +776,14 @@
       ],
       "preview": "gallery/media/crash-zoom-punch.mp4",
       "source_selection": "recipe-alternatives",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -742,12 +802,14 @@
       ],
       "preview": "gallery/media/cursor-flyover.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -769,12 +831,14 @@
       ],
       "preview": "gallery/media/dataviz-landscape-open.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -793,12 +857,14 @@
       ],
       "preview": "gallery/media/deck-deal-flyin.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -817,12 +883,14 @@
       ],
       "preview": "gallery/media/multiplane.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -840,12 +908,14 @@
       ],
       "preview": "gallery/media/doc-park-left-pill-deal.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -863,12 +933,14 @@
       ],
       "preview": "gallery/media/document-typewriter-reveal.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "hyperframes-adapt",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -885,12 +957,14 @@
       ],
       "preview": "gallery/media/draw-svg-trace.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "hyperframes-adapt",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -907,12 +981,14 @@
       ],
       "preview": "gallery/media/contact-shadow-lift.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -930,12 +1006,14 @@
       ],
       "preview": "gallery/media/flying-words.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -954,12 +1032,14 @@
       ],
       "preview": "gallery/media/fracture.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -978,12 +1058,14 @@
       ],
       "preview": "gallery/media/reticle-lock-on.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "hyperframes-adapt",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -1000,12 +1082,14 @@
       ],
       "preview": "gallery/media/needle-sweep-selftest.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -1022,12 +1106,14 @@
       ],
       "preview": "gallery/media/tape-scroll-fixed-pointer.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -1044,12 +1130,14 @@
       ],
       "preview": "gallery/media/glass-pill-dictation-typing.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -1066,12 +1154,14 @@
       ],
       "preview": "gallery/media/glitch-cycle.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -1089,12 +1179,14 @@
       ],
       "preview": "gallery/media/glow-orb-ambient.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -1112,12 +1204,14 @@
       ],
       "preview": "gallery/media/flyline-arc.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -1135,12 +1229,14 @@
       ],
       "preview": "gallery/media/orb-flyline-relay.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -1158,12 +1254,14 @@
       ],
       "preview": "gallery/media/gradient-transition.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -1181,12 +1279,14 @@
       ],
       "preview": "gallery/media/gradient-word-sweep.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "hyperframes-adapt",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -1204,12 +1304,14 @@
       ],
       "preview": "gallery/media/grain-dissolve.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -1228,12 +1330,14 @@
       ],
       "preview": "gallery/media/graze-face-tour.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -1251,12 +1355,14 @@
       ],
       "preview": "gallery/media/hashtag-to-pill-materialize.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -1275,12 +1381,14 @@
       ],
       "preview": "gallery/media/icon-field-colorize.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -1297,12 +1405,14 @@
       ],
       "preview": "gallery/media/attention-bounce.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -1320,12 +1430,14 @@
       ],
       "preview": "gallery/media/hit-counter.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -1343,12 +1455,14 @@
       ],
       "preview": "gallery/media/anime-impact.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -1366,12 +1480,14 @@
       ],
       "preview": "gallery/media/integration-hub-map.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -1390,12 +1506,14 @@
       ],
       "preview": "gallery/media/lead-word-zoom-assemble.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -1414,12 +1532,14 @@
       ],
       "preview": "gallery/media/letterspace-materialize.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -1436,12 +1556,14 @@
       ],
       "preview": "gallery/media/spotlight-sweep.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -1458,12 +1580,14 @@
       ],
       "preview": "gallery/media/sheen-sweep.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -1480,12 +1604,14 @@
       ],
       "preview": "gallery/media/line-carry-transition.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "hyperframes-adapt",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -1503,12 +1629,14 @@
       ],
       "preview": "gallery/media/list-reveal.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "hyperframes-adapt",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -1526,12 +1654,14 @@
       ],
       "preview": "gallery/media/list-stack-press.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -1549,12 +1679,14 @@
       ],
       "preview": "gallery/media/logo-shrink-wordmark-lockup.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "hyperframes-adapt",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -1571,12 +1703,14 @@
       ],
       "preview": "gallery/media/magician-card-flourish.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -1595,12 +1729,14 @@
       ],
       "preview": "gallery/media/marker-underline-title.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "hyperframes-adapt",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -1621,12 +1757,14 @@
       ],
       "preview": "gallery/media/mosaic-reframe.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -1646,12 +1784,14 @@
       ],
       "preview": "gallery/media/neon-frame-forerun.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -1669,12 +1809,14 @@
       ],
       "preview": "gallery/media/neon-frame-orbit-drop.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -1692,12 +1834,14 @@
       ],
       "preview": "gallery/media/neon-triple-marquee.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -1715,12 +1859,14 @@
       ],
       "preview": "gallery/media/orbit-ring-title-open.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -1738,12 +1884,14 @@
       ],
       "preview": "gallery/media/outline-word-fill.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "hyperframes-adapt",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -1761,12 +1909,14 @@
       ],
       "preview": "gallery/media/outro-group-photo-launch.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -1785,12 +1935,14 @@
       ],
       "preview": "gallery/media/tilt-reveal.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       },
       "upstream_notes": [
         {
@@ -1819,12 +1971,14 @@
       ],
       "preview": "gallery/media/overhead-tabletop-drop.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -1843,12 +1997,14 @@
       ],
       "preview": "gallery/media/barn-door-split.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -1868,12 +2024,14 @@
       ],
       "preview": "gallery/media/page-waterfall-wall.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -1891,12 +2049,14 @@
       ],
       "preview": "gallery/media/comic-panel-split.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -1914,12 +2074,14 @@
       ],
       "preview": "gallery/media/paper-title-card.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "hyperframes-adapt",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -1936,12 +2098,14 @@
       ],
       "preview": "gallery/media/picker-carousel-feature-cycle.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -1959,12 +2123,14 @@
       ],
       "preview": "gallery/media/pill-chip-slot-cycle-handled.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -1981,12 +2147,14 @@
       ],
       "preview": "gallery/media/pill-slot-cycle.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -2004,12 +2172,14 @@
       ],
       "preview": "gallery/media/ink-bleed-reveal.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -2027,12 +2197,14 @@
       ],
       "preview": "gallery/media/product-card-progressive-assemble.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -2049,12 +2221,14 @@
       ],
       "preview": "gallery/media/quad-split-parallel-scenes.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -2071,12 +2245,14 @@
       ],
       "preview": "gallery/media/radial-ripple-phone-chips.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -2096,12 +2272,14 @@
       ],
       "preview": "gallery/media/radial-wave.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -2120,12 +2298,14 @@
       ],
       "preview": "gallery/media/research-card-stack-scroll.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -2144,12 +2324,14 @@
       ],
       "preview": "gallery/media/jump-cut-punch-in.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -2166,12 +2348,14 @@
       ],
       "preview": "gallery/media/misregistration-hit.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -2189,12 +2373,14 @@
       ],
       "preview": "gallery/media/row-embed.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -2211,12 +2397,14 @@
       ],
       "preview": "gallery/media/sakuga-timing-shift.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -2233,12 +2421,14 @@
       ],
       "preview": "gallery/media/scan-bracket-sweep.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -2260,12 +2450,14 @@
       ],
       "preview": "gallery/media/scanline-annotate-focus.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "hyperframes-adapt",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -2284,12 +2476,14 @@
       ],
       "preview": "gallery/media/scanline-assemble-flyin.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -2307,12 +2501,14 @@
       ],
       "preview": "gallery/media/changelog-scroll-brake.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -2330,12 +2526,14 @@
       ],
       "preview": "gallery/media/brake-reticle-lock.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -2354,12 +2552,14 @@
       ],
       "preview": "gallery/media/segmented-thumb-hero.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -2376,12 +2576,14 @@
       ],
       "preview": "gallery/media/flash-cut.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -2398,12 +2600,14 @@
       ],
       "preview": "gallery/media/whip-pan.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -2421,12 +2625,14 @@
       ],
       "preview": "gallery/media/mask-wipe.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -2445,12 +2651,14 @@
       ],
       "preview": "gallery/media/kanada-perspective-snap.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -2469,12 +2677,14 @@
       ],
       "preview": "gallery/media/score-slam.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -2493,12 +2703,14 @@
       ],
       "preview": "gallery/media/impact-burst-kit.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -2517,12 +2729,14 @@
       ],
       "preview": "gallery/media/exploded-view.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -2541,12 +2755,14 @@
       ],
       "preview": "gallery/media/drone-dive-landing.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -2564,12 +2780,14 @@
       ],
       "preview": "gallery/media/freeze-annotate.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -2589,12 +2807,14 @@
       ],
       "preview": "gallery/media/spotlight-hero-card.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -2613,12 +2833,14 @@
       ],
       "preview": "gallery/media/glow-wake-sleep-panel.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -2637,12 +2859,14 @@
       ],
       "preview": "gallery/media/slide-spotlight-pan.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -2661,12 +2885,14 @@
       ],
       "preview": "gallery/media/corner-spotlight-reveal.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -2685,12 +2911,14 @@
       ],
       "preview": "gallery/media/steep-tilt-glide.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -2707,12 +2935,14 @@
       ],
       "preview": "gallery/media/stroke-segment-build.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -2731,12 +2961,14 @@
       ],
       "preview": "gallery/media/glitch-displace.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -2756,12 +2988,14 @@
       ],
       "preview": "gallery/media/bullet-time-freeze-orbit.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -2781,12 +3015,14 @@
       ],
       "preview": "gallery/media/pull-back-isolation.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -2804,12 +3040,14 @@
       ],
       "preview": "gallery/media/terminal-3d.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -2828,12 +3066,14 @@
       ],
       "preview": "gallery/media/text-as-mask.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -2850,12 +3090,14 @@
       ],
       "preview": "gallery/media/text-column-converge.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -2873,12 +3115,14 @@
       ],
       "preview": "gallery/media/theme-sweep-toggle.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "hyperframes-adapt",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -2896,12 +3140,14 @@
       ],
       "preview": "gallery/media/palette-theme-ripple.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -2918,12 +3164,14 @@
       ],
       "preview": "gallery/media/timeline-travel.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -2943,12 +3191,14 @@
       ],
       "preview": "gallery/media/title-demote-to-label.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "hyperframes-adapt",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -2965,12 +3215,14 @@
       ],
       "preview": "gallery/media/trailer-bumper.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -2987,12 +3239,14 @@
       ],
       "preview": "gallery/media/invisible-cut.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -3009,12 +3263,14 @@
       ],
       "preview": "gallery/media/versus-slam.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -3031,12 +3287,14 @@
       ],
       "preview": "gallery/media/light-leak-burn.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -3056,12 +3314,14 @@
       ],
       "preview": "gallery/media/letterform-zoom.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -3079,12 +3339,14 @@
       ],
       "preview": "gallery/media/type-and-filter.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "hyperframes-adapt",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -3105,12 +3367,14 @@
       ],
       "preview": "gallery/media/split-text-stagger.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "hyperframes-adapt",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -3131,12 +3395,14 @@
       ],
       "preview": "gallery/media/drift-assembly.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -3157,12 +3423,14 @@
       ],
       "preview": "gallery/media/text-on-path.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -3182,12 +3450,14 @@
       ],
       "preview": "gallery/media/letter-drop-physics.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -3204,12 +3474,14 @@
       ],
       "preview": "gallery/media/font-weight-pump.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "hyperframes-adapt",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -3226,12 +3498,14 @@
       ],
       "preview": "gallery/media/karaoke-fill-sync.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "hyperframes-adapt",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -3248,12 +3522,14 @@
       ],
       "preview": "gallery/media/error-retype.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "hyperframes-adapt",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -3271,12 +3547,14 @@
       ],
       "preview": "gallery/media/ui-strip-away-outro.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -3295,12 +3573,14 @@
       ],
       "preview": "gallery/media/icon-flip-bloom.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -3319,12 +3599,14 @@
       ],
       "preview": "gallery/media/input-morph-assemble.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -3343,12 +3625,14 @@
       ],
       "preview": "gallery/media/value-stagger-gradient.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "hyperframes-adapt",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -3367,12 +3651,14 @@
       ],
       "preview": "gallery/media/vertical-word-roll-blur-cycle.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -3390,12 +3676,14 @@
       ],
       "preview": "gallery/media/voice-waveform-live.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -3414,12 +3702,14 @@
       ],
       "preview": "gallery/media/bento-light-up.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "hyperframes-adapt",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -3439,12 +3729,14 @@
       ],
       "preview": "gallery/media/wireframe-draw-on.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "hyperframes-adapt",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -3462,12 +3754,14 @@
       ],
       "preview": "gallery/media/white-flash-logo-simplify-cut.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -3488,12 +3782,14 @@
       ],
       "preview": "gallery/media/blinds-slice.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -3511,12 +3807,14 @@
       ],
       "preview": "gallery/media/word-relay-filmstrip.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "remotion-clip",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     },
     {
@@ -3535,12 +3833,14 @@
       ],
       "preview": "gallery/media/word-relay-geometry.mp4",
       "source_selection": "exact",
-      "preferred_implementation": "hyperframes-adapt",
+      "preferred_implementation": "remotion-native",
       "validation": {
         "resources": "verified",
         "layouts": {
-          "status": "reference-only"
-        }
+          "16x9": "reference-only",
+          "9x16": "reference-only"
+        },
+        "evidence": []
       }
     }
   ]

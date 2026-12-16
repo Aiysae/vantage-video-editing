@@ -18,7 +18,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 DEFAULT_ROOT = Path(os.environ.get('VANTAGE_MEDIA_ROOT', './素材库'))
-VID = {'.mp4', '.mov', '.m4v', '.webm', '.mkv', '.avi'}
+VID = {'.mp4', '.mov', '.m4v', '.webm', '.mkv', '.avi', '.ogv', '.mpg'}
 IMG = {'.png', '.jpg', '.jpeg', '.webp', '.gif', '.heic', '.heif', '.tif', '.tiff', '.bmp'}
 AUD = {'.mp3', '.wav', '.m4a'}
 
