@@ -1,6 +1,6 @@
 # Vantage的视频剪辑Skill
 
-https://github.com/user-attachments/assets/d9f54aeb-94a7-4e08-bf81-79eaeaa78659
+https://github.com/user-attachments/assets/e2ce9175-fb2d-4a19-8b64-a94752da7c9b
 
 **完整介绍片 · 02:50**　点开播放器的扬声器听 AI 配音。 [单独观看](https://github.com/Aiysae/vantage-video-editing/releases/tag/demo-b-20261218) · [下载 1080p 原片（294.9 MB）](https://github.com/Aiysae/vantage-video-editing/releases/download/demo-b-20261218/vantage-intro-b-1080p.mp4)
 
