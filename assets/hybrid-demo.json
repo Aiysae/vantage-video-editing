@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "cues": [
+    {
+      "kind": "flare",
+      "start": 12,
+      "end": 45,
+      "rect": [
+        0,
+        0,
+        1,
+        0.8
+      ],
+      "center": [
+        0.38,
+        0.36
+      ],
+      "to": [
+        0.64,
+        0.43
+      ],
+      "color": "#ffc877",
+      "strength": 0.65,
+      "in": 8,
+      "out": 12,
+      "angle": -5,
+      "feather": 0.05
+    },
+    {
+      "kind": "dust",
+      "start": 37,
+      "end": 86,
+      "rect": [
+        0,
+        0,
+        1,
+        0.8
+      ],
+      "center": [
+        0.54,
+        0.46
+      ],
+      "dark": 1,
+      "strength": 0.67,
+      "speed": 0.8,
+      "seed": 12
+    },
+    {
+      "kind": "orbit",
+      "start": 39,
+      "end": 90,
+      "rect": [
+        0,
+        0,
+        1,
+        0.8
+      ],
+      "center": [
+        0.5,
+        0.5
+      ],
+      "angle": -14,
+      "stretch": 0.38,
+      "scale": 0.86,
+      "color": "#69e1ff",
+      "strength": 0.85,
+      "speed": 1.2,
+      "seed": 4,
+      "feather": 0.04
+    }
+  ]
+}

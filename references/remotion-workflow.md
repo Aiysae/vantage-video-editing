@@ -26,6 +26,8 @@ npm run check
 
 ## 静帧和画面渲染
 
+新版工程的 `npm run render` 自动探测 Mac 硬件，默认输出无声的 `out/picture.mp4`。仅当工程有 `effects.json` 或显式传入计划时才添加光效。硬件不可用时会提示并退回普通 Remotion，此时不含 Metal 光效。需要指定光效或实测时，请先读[混合渲染与三秒试片](hybrid-render.md)，用 `npm run render:hybrid` 查看实际导出；Studio 和 still 仅预览基础画面。
+
 ```bash
 npm run check
 npm run still -- checks/keyframe.png --frame=60
@@ -34,7 +36,9 @@ npm run render
 
 帧号换成本片关键帧。初始模板只负责源片和图层骨架，渲染成功不表示分镜已完成。静帧校准后，从全片 Composition 用 `--frames=0-末帧` 先渲染开头画面（30 fps 下整 30 秒取 0–899）。把同一成片时间范围的口播和已设计的声音封装进 `opening-preview.mp4`，原速审看后再按主 Skill 第 4 步续做。若使用已安装的 Chromium，可给 CLI 传 `--browser-executable=/absolute/path/to/browser`；缓存目录名称不决定渲染引擎。
 
-长片先按内存降低并发，需要分段时用**全局帧号**，例如30fps片段0–63.966秒为0–1919帧，下一段从1920帧开始；末帧是总帧数−1：
+长片先按内存降低并发，需要分段时用**全局帧号**，例如30fps片段0–63.966秒为0–1919帧，下一段从 1920 帧开始；末帧是总帧数−1。
+
+下例是原来的 **Remotion CLI** 路径，不执行 Metal 光效。要保留光效，改用 `npm run render:hybrid -- --plan=effects.json --frames=0-1919 --out=out/part-00.mp4`，下一段从 1920 开始，仍然使用同一份全局计划。
 
 ```bash
 npx --no-install remotion render src/main.tsx MotionUpgrade out/part-00.mp4 --frames=0-1919 --codec=h264 --crf=18 --concurrency=2 --muted
@@ -45,7 +49,7 @@ npx --no-install remotion render src/main.tsx MotionUpgrade out/part-01.mp4 --fr
 
 ## 配音效和输出
 
-按[直接选音与混音](../sound/mix-spec.md)从原作页取得本片用的声音，检查实帧、原音锚点与口播，用 [cut-room 分轨流程](cut-room.md) 或 FFmpeg 生成独立的 `audio/sfx.wav`。Remotion CLI 用 `--muted` 输出画面。开头和全片分别使用与画面等长的音轨；保留 VO、SFX、BGM 分轨与音效时间表。片头自查通过后从同一工程续剪。
+按[直接选音与混音](../sound/mix-spec.md)从原作页取得本片用的声音，检查实帧、原音锚点与口播，用 [cut-room 分轨流程](cut-room.md) 或 FFmpeg 生成独立的 `audio/sfx.wav`。混合渲染器直接输出无声画面；使用 Remotion CLI 时要加 `--muted`。开头和全片分别使用与画面等长的音轨；保留 VO、SFX、BGM 分轨与音效时间表。片头自查通过后从同一工程续剪。
 
 三轨对齐后，从项目根目录混合至无损中间文件，再用主 Skill 的 `scripts/master.sh` 封装 AAC 成片。先设置 `SKILL_DIR="$HOME/.codex/skills/vantage-video-editing"`；其他安装方式请替换为本技能所在目录。
 

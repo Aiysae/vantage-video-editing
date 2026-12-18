@@ -5,13 +5,18 @@
     "studio": "remotion studio src/main.tsx",
     "check": "tsc --noEmit",
     "still": "remotion still src/main.tsx MotionUpgrade",
-    "render": "remotion render src/main.tsx MotionUpgrade out/picture.mp4 --codec=h264 --crf=18 --concurrency=2 --muted"
+    "render": "node vantage/render.cjs",
+    "render:classic": "remotion render src/main.tsx MotionUpgrade out/picture.mp4 --codec=h264 --crf=18 --concurrency=2 --muted",
+    "render:hybrid": "node vantage/render.cjs --require-hybrid",
+    "render:probe": "node vantage/render.cjs --probe"
   },
   "dependencies": {
     "@remotion/cli": "4.0.519",
     "react": "18.3.1",
     "react-dom": "18.3.1",
-    "remotion": "4.0.519"
+    "remotion": "4.0.519",
+    "@remotion/bundler": "4.0.519",
+    "@remotion/renderer": "4.0.519"
   },
   "devDependencies": {
     "@types/react": "18.3.3",

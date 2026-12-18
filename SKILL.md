@@ -1,6 +1,6 @@
 ---
 name: vantage-video-editing
-description: Vantage的视频剪辑Skill：用 Remotion 剪辑横竖屏口播。按文案设计分镜，主动查找本地和网上的图片与视频，按需生成场景图、视频或原创动画。支持真人融合、人物后大字、录屏演示、数据图解、双语字幕、动作音效与分轨混音。画面不加抬头小标签，交付成片、封面和源工程。
+description: Vantage的视频剪辑Skill：用 Remotion 剪辑横竖屏口播。Mac 上可用 Metal 按镜头添加光效、用 VideoToolbox 硬件编码。按文案设计分镜，主动查找本地和网上的图片与视频，按需生成场景图、视频或原创动画。支持真人融合、人物后大字、录屏演示、数据图解、双语字幕、动作音效与分轨混音。画面不加抬头小标签，交付成片、封面和源工程。
 ---
 
 # Vantage的视频剪辑Skill
@@ -16,6 +16,7 @@ description: Vantage的视频剪辑Skill：用 Remotion 剪辑横竖屏口播。
 | 项 | 决策 |
 |---|---|
 | 主引擎 | **Remotion（React / TypeScript）统筹整片**。新工程默认原生 Remotion，HyperFrames 仅用于维护既有旧工程，不自动回退。 |
+| Mac 加速 | 仍由 Remotion 决定构图和时间。新工程默认探测 Metal + VideoToolbox，硬件可用时以 GPU 合成及转色，再硬编码。按[混合渲染](references/hybrid-render.md)只给需要的镜头写光效；无计划不加光效，无支持时保留普通渲染。 |
 | 画幅 | 横屏 16:9 与竖屏 9:16 都要支持。按源片比例自动选版式，规则见 [版式](design/layout.md)。 |
 | 字体 | 人物后巨字、大数字、章节标题用**超粗黑体**（复刻模式）；UI/数据/标签一律无衬线；**封面保留 Songti-Black 宋体**。见 [字体与字幕](design/typography.md)。 |
 | 字幕 | 源片**已有字幕（烧录或字幕轨）→ 不动字幕**，只保证图形不遮挡；**没有字幕 → 做参考片式中英双语字幕**（中文主行＋英文副行，无底框）。 |
@@ -140,7 +141,9 @@ L5 字幕（bilingual 模式才有；keep 模式此层为空，只做避让）
 - 人物后巨字：必须用遮罩真实遮挡（头发、举起的手臂），不能只是躲开人脸。
 - 文字要有表情：按 semantics.md 第 5 节分配字体（黑体=理性，粗宋=情绪与冲击，细宋=轻，等宽=独白），手法轮换（砸下、劈开、抖动、拉伸、挤压、手绘下划线、打字机、印章）。冲击字按语义配合压暗、帧驱动的有限震动（真人底片与人物层同步）和音效；旧 KX 实现只作动作参考。
 
-**渲染**：先 `remotion still` 检查关键帧，再 `remotion render` 输出无声画面；命令见 [Remotion 工作流](references/remotion-workflow.md)。长片按全局 `--frames` 范围分段、统一参数渲染，拼接后一次性封装完整音轨；不调用旧 `render_chunks.py` 或 `tl.seek`。按机器内存设置并发，临时目录可放外置盘。
+**渲染**：先 `remotion still` 检查基础构图，再 `npm run render` 输出无声画面。Mac 按[混合渲染](references/hybrid-render.md)先验证 2–5 秒的真实输出，静帧和 Studio 不含 Metal 后期。比较速度时强制硬件路由并记录实际编码器、耗时、帧数和体积；现有项目可直接调用技能内渲染器，不改锁文件。命令见 [Remotion 工作流](references/remotion-workflow.md)。长片按全局 `--frames` 范围分段、统一参数渲染，拼接后一次性封装完整音轨；不调用旧 `render_chunks.py` 或 `tl.seek`。按机器内存设置并发，临时目录可放外置盘。
+
+需要指定光效时，按分镜用全局帧号编写 `effects.json`，避开人脸、字幕和读数。先用 `npm run render:probe` 检查设备，再用 `npm run render:hybrid -- --plan=effects.json` 显式传入计划，检查导出日志和实际画面。无硬件或输出未包含指定光效时，说明差异，不能把普通渲染当作光效成片。
 
 历史样片 `skill-style-ddf8` 只复用遮罩与转写思路，**不复用**它的 Pillow 渲染、普通字重排版、Emoji 资产和蓝色网格背景。
 
