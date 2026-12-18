@@ -1,5 +1,9 @@
 # Vantage的视频剪辑Skill
 
+https://github.com/user-attachments/assets/d9f54aeb-94a7-4e08-bf81-79eaeaa78659
+
+**完整介绍片 · 02:50**　点开播放器的扬声器听 AI 配音。 [单独观看](https://github.com/Aiysae/vantage-video-editing/releases/tag/demo-b-20261218) · [下载 1080p 原片（294.9 MB）](https://github.com/Aiysae/vantage-video-editing/releases/download/demo-b-20261218/vantage-intro-b-1080p.mp4)
+
 把横版或竖版口播交给 Agent，它会根据每句话安排镜头、字幕、配乐和音效，交付成片与可编辑的 Remotion 工程。
 
 [安装或更新](#安装或更新) · [给 Agent 的提示词](#怎么用) · [在 Mac 上试渲染 3 秒](references/hybrid-render.md)
