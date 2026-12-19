@@ -90,6 +90,10 @@ ffmpeg -n -i out/post.mp4 -i input.mp4 -map 0:v:0 -map '1:a:0?' \
 - rect = [左,上,宽,高] 占**整帧**的比例；center 和可选 to 是**相对 rect** 的坐标。跟随真实光源和消失点；安全区换画幅后重算。若竖版字幕从高度 72% 处开始，可先试 `rect:[0,0,1,0.70]`，不要照搬横版的 0.8。angle 单位度；色值 #RRGGBB。scale 控制范围，stretch 控制伸长或椭圆短轴，speed 是速度倍率，seed 固定随机相位，strength 0–3，dark 0–1 决定避开亮区的力度，feather 0–0.5 按短边羽化。dark 不是遮罩；人物、读数、仓库地址、字幕要从矩形上避开。会穿过前景时再加 `kind:"protect"`，指定保护范围 rect、strength:1、dark:0、in:0、out:0；feather 在矩形内向边缘淡化保护。它在所有光效之后恢复原图，不产生额外光效。
 - 对应动作：高光掠过用 flare；出画框、加速用 dust、zoom；声纹/流动用 silk；沿轨迹环绕用 orbit；亮部扩散用 bloom；卡片边缘反射用 rim（会向框外延伸约短边的 9%）；接触点向外扩散用 ripple。静止阅读段不默认套滤镜。源图层没有的几何形变、字幕更改要回 React，不在成片上修补。
 
+### 3.0 动态保护
+
+`director.py protect direction.json authored.json --actor pose.json --out effects.json`，先把表演跟踪映射到最终帧号与画面坐标。无有效轨迹的真人区间保守还原。字幕控制框、证据读数和运动手势只在光效出现的相交片段处理；片段内的恢复命令可能延伸到无其他光效的帧。`fxFrames` 和 `cuePasses` 是引擎处理帧和指令次数，**包含保护指令**，不是实际看到的光效帧、效果数量或质量。必须看导出帧。`--portable` 忽略 Metal 计划，不会替你修正 React 层遮挡。
+
 ## 验收
 
 新工程写好自己的 `effects.json` 后，先运行 `npm run render:hybrid -- --plan=effects.json --frames=0-89 --out=out/look.mp4`，查看实际导出（Studio 和 still 不含后期），检查主体、字幕、明暗衔接、光源位置和静音停顿。分段统一参数、全局时间码，输出按源帧数逐段解码检查；封装声音见 [Remotion 工作流](remotion-workflow.md)。

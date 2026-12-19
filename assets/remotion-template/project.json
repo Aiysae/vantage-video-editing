@@ -4,5 +4,13 @@
   "fps": 30,
   "durationInFrames": 900,
   "source": "assets/source.mp4",
-  "subjectFramesDir": ""
+  "subjectFramesDir": "",
+  "version": "3.1.0",
+  "mode": "live",
+  "clock": "source",
+  "state": "scaffold",
+  "voice": "",
+  "references": [],
+  "subtitle": "inspect",
+  "inputs": {}
 }

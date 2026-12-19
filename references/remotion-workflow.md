@@ -2,23 +2,30 @@
 
 新项目从原生工程开始；已有 HyperFrames 成片和工程保留，只有继续维护旧项目时才读其 HTML/GSAP 工具。
 
-## 新建和素材
+## 3.0 新建和素材
+
+先看[统一导演](director.md)。以下二选一；`D` 为本技能 `scripts/director.py` 的绝对路径。
 
 ```bash
-~/.codex/skills/vantage-video-editing/scripts/new_project.sh /path/to/project 9x16
-cd /path/to/project
+"$D" route --script script.txt --voice vo.wav --captions subtitles.srt --layout 16x9 --project film
+# 或用已有定剪真人片： "$D" route --source speaker.mov --project film
+"$D" plan storyboard.json --mode script --goal explain --root film --out direction.json
+"$D" bind film direction.json
+cd film
 npm install
 npm run check
 ```
 
-初始化器只写入空目录，复制 tokens、字体及许可、颗粒和六层 React 入口，不复制口播、历史分镜或样片文案。把本片视频复制到 `public/assets/source.mp4`，按 probe 结果修改 `project.json` 的 width/height/fps/durationInFrames；默认30秒只是起点。根据分镜在 `src/` 编写场景，将 graphic、behind、person、hud、captions 传入 Layers。已有字幕时保留并避让，无字幕时按本技能生成双语字幕。
+真人时更换 `--mode live --goal trust`，混合明确 `clock`。`route --project` 读取实际时长、保留原扩展名，复制必要素材、字体许可、tokens 和模板。`src/Stage.tsx` 按动作预演和避让，`src/main.tsx` 可把本片 graphic、behind、person、hud、captions 传入 Layers。先检查已有字幕；不要重复叠字。看实际画面，不把骨架当成品。
+
+兼容的 `scripts/new_project.sh 新目录 9x16 [script|live|mixed]` 只创建脚手架，不复制历史片。旧两参数仍给 `assets/source.mp4` 槽位；无原片用 `script`，`source` 为空。900 帧仅占位，手工工程必须校时，补实际媒体与 `project.json` 设置后再使用。已有非空工程不重建。
 
 首版锁定样片验证过的 Remotion 4.0.519 / React 18.3.1；保存 npm 生成的 package-lock.json。额外 Remotion 包保持相同版本，其他依赖按所选卡的实际 import 添加。字体与媒体使用 staticFile 指向本地 public 资产；图标按需从 `components/icons/` 复制，并保留来源许可。
 
 ## 帧、媒体和动作
 
 - 总片用整数帧；秒转帧用本片 fps。Sequence 的 from 是出场帧，durationInFrames 明确持续时间；内部 useCurrentFrame 是局部帧。跨镜对象只用一份状态和明确的全局帧，避免不同 Sequence 重置造成跳变。
-- 剪切媒体、透明人物帧、VO 与字幕共用源时间→成片时间映射。源视频 muted，避免与独立口播轨重复出声。连续原片的 PNG 人物序列可按 frame 索引；有剪切/变速则先重映射。
+- 剪切媒体、透明人物帧、VO 与字幕共用源时间→成片时间映射。显式旁白铺底时底片静音。Studio 可预听主声；导出使用 `--muted` 画面母版，避免独立口播重复。连续原片的 PNG 人物序列可按 frame 索引；有剪切/变速则先重映射。
 - Shotcraft 默认 `remotion-native`，准确 TSX 与递归依赖直接入主 Composition；不要求每镜头预渲染。必要的 `remotion-clip` 用 Sequence + OffthreadVideo 挂载，核对媒体起点、持续帧数及 fps。详见 [镜头库接入](shotcraft-integration.md)。
 - 人物透明视频先检查 alpha；不支持时用透明 PNG 序列（样片已验证）。黑底 H.264 不作透明层。
 - 旧 MU/KX/FX/融合/真实素材舞台仍作为语义与动作参考，按镜头需要迁为 React/SVG，不预先重写全部旧函数。原有 tokens、P 模式、字幕安全区及真人融合分层继续有效。
@@ -34,7 +41,7 @@ npm run still -- checks/keyframe.png --frame=60
 npm run render
 ```
 
-帧号换成本片关键帧。初始模板只负责源片和图层骨架，渲染成功不表示分镜已完成。静帧校准后，从全片 Composition 用 `--frames=0-末帧` 先渲染开头画面（30 fps 下整 30 秒取 0–899）。把同一成片时间范围的口播和已设计的声音封装进 `opening-preview.mp4`，原速审看后再按主 Skill 第 4 步续做。若使用已安装的 Chromium，可给 CLI 传 `--browser-executable=/absolute/path/to/browser`；缓存目录名称不决定渲染引擎。
+帧号换成本片关键帧。模板仅提供快速预演与图层骨架，渲染成功不表示分镜已完成。静帧校准后，从全片 Composition 用 `--frames=0-末帧` 先渲染开头画面（30 fps 下整 30 秒取 0–899）。把同一成片时间范围的口播和已设计的声音封装进 `opening-preview.mp4`，原速审看后再按主 Skill 第 4 步续做。若使用已安装的 Chromium，可给 CLI 传 `--browser-executable=/absolute/path/to/browser`；缓存目录名称不决定渲染引擎。
 
 长片先按内存降低并发，需要分段时用**全局帧号**，例如30fps片段0–63.966秒为0–1919帧，下一段从 1920 帧开始；末帧是总帧数−1。
 

@@ -4,9 +4,32 @@ https://github.com/user-attachments/assets/e2ce9175-fb2d-4a19-8b64-a94752da7c9b
 
 **完整介绍片 · 02:50**　点开播放器的扬声器听 AI 配音。 [单独观看](https://github.com/Aiysae/vantage-video-editing/releases/tag/demo-b-20261218) · [下载 1080p 原片（294.9 MB）](https://github.com/Aiysae/vantage-video-editing/releases/download/demo-b-20261218/vantage-intro-b-1080p.mp4)
 
-把横版或竖版口播交给 Agent，它会根据每句话安排镜头、字幕、配乐和音效，交付成片与可编辑的 Remotion 工程。
+**Vantage 3.1** 可以只给一份稿子，也可以给实拍口播、录屏和补充材料。Agent 先确定谁在说话，再安排镜头、字幕、配乐与动作音效。上方演示保留的是此前发布的混合渲染版。
 
 [安装或更新](#安装或更新) · [给 Agent 的提示词](#怎么用) · [在 Mac 上试渲染 3 秒](references/hybrid-render.md)
+
+## 3.1：实拍讲经过，图形补读数
+
+同样提到“两小时”，“等了两小时”需要看见等待，“每两小时收费一次”需要看清计价。现在可以把实拍、图解和组合放在同一句里比较。`rank` 对照画面任务和五项评分；`plan` 抽查候选实拍的实际剪入区间；`bind` 把胜出素材和有依据的读数接入可编辑工程。声音和字幕时钟保持独立。
+
+这不是按关键词自动找素材，也不要求每段都加实拍。语义、授权和读数仍需人或剪辑 Agent 核实。详见 [选镜、刻度与试剪](references/director.md)。这项改动和下方 Mac 混合渲染是两件事。
+
+## 同一套导演工具，三种输入
+
+- **只有文案**：先试声、冻结实际旁白，再让物件完成动作。不需要放一个假的 `source.mp4`。配音由可用 TTS 或用户提供，工具包不附模型。
+- **本人原片**：保留声音、眼神和有意义的停顿；按原片帧映射重排。macOS 可本地提取眼位、手势和嘴部开合提示，非 Mac 用人工避让。
+- **两者都有**：明确原声或旁白谁是主时钟。补充材料按使用许可、隐私、来源和实际画面筛选；示意不能充当真实记录。
+
+五阶段：定目标和时间线 → 分镜与取材 → 视听制作 → 三段两案试剪、五遍复看与返工 → 同句对照和可选本地反馈。`compare` 输出无外部服务的双屏播放器，支持拉幕、换声、单帧、盲看。项目偏好默认不跨项目，不上传私人素材。详见 [3.1 操作说明与数据格式](references/director.md)。
+
+```sh
+python3 -B scripts/director.py --version
+python3 -B scripts/check-director.py
+# 从已冻结的配音新建文案工程（文件路径换成本片实际文件）
+python3 -B scripts/director.py route --script script.txt --voice vo.wav --layout 16x9 --project film
+```
+
+新建的是可编辑工程，剪辑者或 Agent 仍要创作分镜、选材、试听、渲染与回看。以下测速针对上方的既有混合渲染样片，不是 3.1 审美或整片耗时的承诺。
 
 ## Mac 混合渲染
 
@@ -71,6 +94,8 @@ git -C ~/.codex/skills/vantage-video-editing pull --ff-only
 ```
 
 ## 怎么用
+
+> 只用这份文案做横版讲解。先试两种开场，锁定 AI 配音，再让一个物件把原理演清楚。不要叠加导航角标，先听开头，继续做完整片。
 
 把视频交给 Agent，指定 `$vantage-video-editing`，例如：
 
