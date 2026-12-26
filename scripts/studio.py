@@ -118,7 +118,7 @@ def bind(folder,plan):
           "画幅不一致，先重排安全区")
     # Keep existing 3.0 compositions readable; they predate validated counter layers.
     legacy=plan.get("version")=="3.0.0"
-    check((legacy or plan.get("version")==VERSION) and plan["scenes"],"需兼容的 plan 产物")
+    check((legacy or plan.get("version") in ("3.1.0",VERSION)) and plan["scenes"],"需兼容的 plan 产物")
     check(not legacy or not any("meter" in x for x in plan["scenes"]),"带刻度的计划须用新版重新 plan")
     for key in ("source","voice"):
         if not cfg.get(key):continue

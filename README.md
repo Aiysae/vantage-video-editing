@@ -4,7 +4,9 @@ https://github.com/user-attachments/assets/e2ce9175-fb2d-4a19-8b64-a94752da7c9b
 
 **完整介绍片 · B 版 · 02:50**（此前发布的 Mac 混合渲染版）　点开播放器的扬声器听 AI 配音。 [单独观看](https://github.com/Aiysae/vantage-video-editing/releases/tag/demo-b-20261218) · [下载 1080p 原片（294.9 MB）](https://github.com/Aiysae/vantage-video-editing/releases/download/demo-b-20261218/vantage-intro-b-1080p.mp4)
 
-**Vantage 3.1** 可以从一份文案开始，也能重剪真人口播、穿插录屏，交付成片和可编辑工程。这次新增**智能选镜**和**实拍与动效融合**。
+**Vantage 3.1.1** 可以从一份文案开始，也能重剪真人口播、穿插录屏，交付成片和可编辑工程。
+
+**本次更新恢复主动取材。** 讲公告、数据和操作时，Agent 先核对原文或真实界面。需要场景补镜且本地缺素材时，默认用脱敏词查找可用的公开图片、视频，再与原创方案比较。隔离旧工程仍可查公开资料。明确要求离线时不联网。交付检查覆盖原件、来源凭证和实际取舍，不设网材比例。详见[取材与验收](references/visual-production.md)。
 
 [安装或更新](#安装或更新) · [智能选镜](#智能选镜) · [实拍与动效融合](#实拍与动效融合) · [给 Agent 的提示词](#怎么用) · [Mac 混合渲染](#mac-混合渲染)
 
@@ -162,8 +164,9 @@ git -C ~/.codex/skills/vantage-video-editing pull --ff-only
 
 ```bash
 cd ~/.codex/skills/vantage-video-editing
-python3 -B scripts/director.py --version   # Vantage 3.1.0
+python3 -B scripts/director.py --version   # Vantage 3.1.1
 python3 -B scripts/check-director.py
+python3 -B scripts/check-sourcing.py
 ```
 
 ## 怎么用

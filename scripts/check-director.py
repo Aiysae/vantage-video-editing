@@ -295,7 +295,7 @@ class Contract(TestCase):
             self.scene["use_insert"]=True
             self.reject(scene)
             self.scene["use_insert"]=False
-            self.board["allow_web"]=False
+            self.board.update(allow_web=False,web_reason="user")
             self.scene["allow_web"]=True
             for v in options[1:]:v["via"]="web"
             self.assertTrue(all("禁用网材" in x["issues"] for x in scene()["decision"]["ranked"][1:]))

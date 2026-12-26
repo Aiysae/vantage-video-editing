@@ -163,7 +163,12 @@ def fetch(args):
     folder = args.dest.expanduser().resolve()
     folder.mkdir(parents=True, exist_ok=True)
     ext = Path(urlsplit(item['media_url']).path).suffix if version else FORMATS[item['mime']]
-    target = folder / f"commons-{item['id']}-{item['source_sha1'][:12]}{version}{ext}"
+    # Wikimedia often includes the extension in transcodekey (e.g. 480p.vp9.webm).
+    stem = f"commons-{item['id']}-{item['source_sha1'][:12]}"
+    target = folder / f"{stem}{version.removesuffix(ext)}{ext}"
+    legacy = folder / f"{stem}{version}{ext}"
+    if legacy != target and not target.exists() and legacy.is_file() and legacy.with_suffix(ext+'.source.json').is_file():
+        target = legacy  # keep paths in existing edits usable, without a second download
     receipt = target.with_suffix(target.suffix + '.source.json')
     cached = None
     if receipt.is_file() and target.is_file():

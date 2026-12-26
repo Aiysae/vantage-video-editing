@@ -27,15 +27,13 @@ def require(condition, message):
 
 def scout(board, index):
     from visuals import assess, need_for, route
+    from sourcing import effective
     doc = read(board)
+    effective(doc, {})
     library = read(index) if str(index) != '-' else {'items': []}
     scenes, items = doc['scenes'], library['items']
     results = []
     for number, scene in enumerate(scenes, 1):
-        scene = dict(scene)
-        for gate in ('allow_web', 'allow_generation'):
-            if doc.get(gate, True) is not True:
-                scene[gate] = False
         task = scene['visual_task']
         queries = scene.get('queries', [])
         if task in ('pause', 'viewpoint'):
@@ -72,7 +70,7 @@ def scout(board, index):
             front = sorted((r for r in first if r), key=lambda r:r[0], reverse=True)
             ranked = front + [r for r in ranked if r not in front]
         shortlist = [assess(v, item, library.get('root'), scene) for _, v, item in ranked[:5]]
-        results.append(route(scene, number, shortlist))
+        results.append(route(scene, number, shortlist, doc))
     print(dump(results))
 
 def sounds(request, timeline):

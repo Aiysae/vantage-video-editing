@@ -2,6 +2,7 @@
 scout imports this module for local routing; no network until the find command.
 """
 import argparse
+from collections import Counter
 import json
 import os
 import tempfile
@@ -14,9 +15,9 @@ from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import urlsplit
 
-NEEDS = {'image': ['image'], 'video': ['video'], 'either': ['video', 'image'],
-         'both': ['video', 'image']}
-VISUAL_TASKS = ('operation', 'evidence', 'data', 'illustration')
+from sourcing import (NEEDS, VISUAL_TASKS, WEB_REASONS, board_hash, effective, mode_for,
+                      need_for, verify_scene)
+
 NO_CHROME = ('corner_label', 'header_label', 'eyebrow', 'corner_badge', 'chapter_chip',
              'top_label', 'source_badge', 'watermark_text', 'chapter_nav', 'header_tag',
              'cornerLabel', 'headerLabel', 'chapterNav', 'top_left_label', 'top_right_label',
@@ -47,7 +48,7 @@ def check(test, msg):
 
 
 def read(path):
-    return json.loads(path.read_text(encoding='utf-8'))
+    return json.loads(path.read_text(encoding='utf-8-sig'))
 
 
 @lru_cache(maxsize=256)
@@ -85,13 +86,6 @@ def signal(file):
     return 'unknown'  # No marker is never evidence of a real capture.
 
 
-def need_for(scene):
-    task = scene['visual_task']
-    need = scene.get('media_need', 'video' if task == 'operation' else 'either')
-    check(need in NEEDS, 'media_need 应为 image / video / either / both')
-    return need
-
-
 def assess(candidate, item, root, scene):
     path = item.get('absolute_path') or item.get('media_path')
     if not path and root:
@@ -113,34 +107,40 @@ def assess(candidate, item, root, scene):
     return candidate
 
 
-def route(scene, number, shortlist):
+def route(scene, number, shortlist, board=None):
+    board = board or {}
+    scene = effective(board, scene)
     task, need = scene['visual_task'], need_for(scene)
+    mode = mode_for(scene, board.get('primary_source'))
     base = dict(scene=number, at=scene.get('out_in'), task=task, candidates=shortlist,
                 missing_query=not any(s.strip() for s in scene.get('queries', [])))
-    job = dict(need=need, web_kinds=[], public_queries=[], if_missing={})
-    job['corner_labels'] = False
+    job = dict(need=need, mode=mode, web_kinds=[], public_queries=[], if_missing={},
+               allow_web=scene['allow_web'], corner_labels=False)
     clear_frame(scene)
-    if task in VISUAL_TASKS:
+    if not job['allow_web']:
+        job['web_reason'] = scene['web_reason']
+    if mode == 'primary':
+        step = ('查发布机构原文、原始表格或真实界面，核对版本、出处及使用范围，截取关键内容或实录结果'
+                if job['allow_web'] else '只查获准的本地原件或实录，缺证据指出具体缺项')
+    elif mode == 'compare':
         terms = scene.get('public_queries', [])
-        check(isinstance(terms, list) and all(isinstance(t, str) for t in terms),
-              'public_queries 只能是脱敏的公开检索词数组')
-        job['mode'] = 'compare'
-        if scene.get('allow_web', True) is True:
-            job['web_kinds'] = NEEDS[need]
-            job['public_queries'] = list(dict.fromkeys(q.strip() for q in terms if q.strip()))[:3]
-        if scene.get('allow_generation', True) is True:
-            actions = CREATE if job['web_kinds'] else {'image':'local_illustration', 'video':'remotion_mp4'}
-            job['if_missing'] = {k: actions[k] for k in NEEDS[need]}
-        if job['if_missing'] and scene.get('create_now') is True:
-            job['create_now'] = job['if_missing'].copy()
-        step = ('并行创作；' if job.get('create_now') else '') + ('看本地候选；' if shortlist else '')
-        if job['web_kinds']:
-            step += ('按公开词找' if job['public_queries'] else '先提炼脱敏公开词，再找') + {
-                'video':'视频', 'image':'图片', 'both':'图片及视频', 'either':'视频和图片，择优'}[need] + '；'
-        step += '按原句主动生成图或制作动态镜头，来源只入工程' if job['if_missing'] else '不创作补镜，缺则回真人'
+        check(isinstance(terms, list) and len(terms) <= 3 and all(isinstance(t, str) for t in terms),
+              'public_queries 只能是一到三组脱敏的公开词')
+        check(not any(q.strip() and q.strip() == str(scene.get('spoken_text') or '').strip() for q in terms),
+              '不能把原句填进 public_queries，提炼公开主体和动作词')
+        job['web_kinds'] = NEEDS[need]
+        job['public_queries'] = list(dict.fromkeys(q.strip() for q in terms if q.strip()))
+        step = ('先提炼脱敏 public_queries，再' if not job['public_queries'] else '') + (
+            '执行 find，查看原件、动作和授权，再与本地实拍、图解比较')
     else:
-        check(task in ('pause', 'viewpoint'), '未知 visual_task: ' + str(task))
-        job['mode'], step = 'hold', '保留真人或留白'
+        step = {'manual': '复核已查原作页和选择依据', 'local': '按限制只在本机选材', 'demo': '假设或教学算例，保留演示范围',
+                'design': '用图形解释数量或机制', 'covered': '复查已选原件、动作和授权',
+                'hold': '保留真人或留白'}[mode]
+    if mode in ('compare', 'local', 'demo') and scene['allow_generation']:
+        actions = CREATE if job['allow_web'] else {'image': 'local_illustration', 'video': 'remotion_mp4'}
+        job['if_missing'] = {k: actions[k] for k in NEEDS[need]}
+        if scene.get('create_now') is True and mode != 'compare':
+            job['create_now'] = job['if_missing'].copy()
     return dict(base, next_step=step, production=job)
 
 
@@ -167,20 +167,35 @@ def find(rows, limit, allow_by, only):
     import archive_visuals
     jobs, cache, rate_limited = [], {}, set()
     # Validate all jobs before the first request. Never fall back to local queries / transcript.
-    work = [r for r in rows if r['task'] in VISUAL_TASKS and
-            (not only or r['scene'] in only) and r['production']['mode'] == 'compare']
+    work = [r for r in rows if r['task'] in VISUAL_TASKS and (not only or r['scene'] in only)]
     if only:
         check(set(only).issubset({r['scene'] for r in work}), '只能指定实际需要补镜的场次')
+    statuses = {'manual': 'reviewed-pages', 'primary': 'primary-required', 'demo': 'demo', 'local': 'local-only',
+                'design': 'design', 'covered': 'check-original'}
     for row in work:
         cfg = row['production']
-        if cfg['web_kinds']:
-            check(cfg['public_queries'], '第 %s 场缺脱敏 public_queries，先补词重跑' % row['scene'])
-            for q in cfg['public_queries']:
+        check(cfg['mode'] in (*statuses, 'compare') and type(cfg.get('allow_web')) is bool,
+              '请用当前版本的 scout 重新分流')
+        if not cfg['allow_web']:
+            check(cfg.get('web_reason') in WEB_REASONS, '禁网原因缺失，重新 scout')
+        if cfg['mode'] == 'compare':
+            check(cfg['allow_web'] and cfg['web_kinds'] == NEEDS[cfg['need']], '公开检索范围冲突，重新 scout')
+            terms = cfg['public_queries']
+            check(isinstance(terms, list) and 1 <= len(terms) <= 3,
+                  '第 %s 场缺脱敏 public_queries，先补词重跑' % row['scene'])
+            for q in terms:
                 public_term(q)
+        else:
+            check(not cfg['web_kinds'] and not cfg['public_queries'], '非图库场次不得携带外发词')
     for row in work:
         cfg = row['production']
         job = {'scene': row['scene'], 'need': cfg['need'], 'attempts': [], 'candidates': {},
                'make_if_rejected': cfg['if_missing'], 'status': 'review'}
+        if cfg['mode'] != 'compare':
+            job.update(status=statuses[cfg['mode']], next_step=row['next_step'],
+                       allow_web=cfg['allow_web'], make_now=cfg.get('create_now', {}))
+            jobs.append(job)
+            continue
         for kind in cfg['web_kinds']:
             candidates = {}
             for service in ([web_visuals, archive_visuals] if kind == 'video' else [web_visuals]):
@@ -193,15 +208,14 @@ def find(rows, limit, allow_by, only):
                                                       allow_attribution=allow_by)
                             result = service.search(args)
                             location = result.get('lookup', provider)
-                            if result.get('notes'):
-                                location += ' / ' + '; '.join(result['notes'])
-                            cache[key] = (result['results'], location)
+                            cache[key] = (result['results'], location, 'ok', result.get('notes', []))
                         except (OSError, ValueError, KeyError, subprocess.SubprocessError) as e:
                             if isinstance(e, HTTPError) and e.code == 429:
                                 rate_limited.add(provider)
-                            cache[key] = ([], type(e).__name__ + ': ' + str(e)[:160])
-                    hits, log = cache.get(key, ([], '限流，停止访问该平台'))
-                    job['attempts'].append(dict(kind=kind, query=q, via=log, count=len(hits)))
+                            cache[key] = ([], provider, 'error', [type(e).__name__ + ': ' + str(e)[:160]])
+                    hits, log, status, notes = cache.get(key, ([], provider, 'skipped', ['限流，停止访问该平台']))
+                    job['attempts'].append(dict(kind=kind, query=q, via=log, status=status,
+                                                count=len(hits), notes=notes))
                     for item in hits:
                         identity = item.get('source_sha1') or item['source_url']
                         score, matched = relevance(item,q)
@@ -217,9 +231,10 @@ def find(rows, limit, allow_by, only):
         if cfg['need'] == 'either' and any(job['candidates'].values()):
             misses = []
         job['make_now'] = {k: cfg['if_missing'][k] for k in misses if k in cfg['if_missing']}
-        if cfg.get('create_now'):
-            job['make_now'].update(cfg['create_now'])
-        if misses or job['make_now']:
+        failed = set(misses) - {a['kind'] for a in job['attempts'] if a['status'] == 'ok'}
+        if failed:
+            job.update(status='retry', make_now={}, next_step='访问失败，换源或重试。不能当作检索无结果')
+        elif misses:
             if cfg['need']=='either':
                 job['choose_one'] = True
             job['status'] = 'produce' if job['make_now'] else 'return-to-presenter'
@@ -227,12 +242,31 @@ def find(rows, limit, allow_by, only):
     return jobs
 
 
+def save_results(dest, jobs, only):
+    # Do not truncate a prior batch when validation fails or a lookup is interrupted.
+    from asset_index import dump
+    check(not dest.is_symlink() and dest.suffix == '.json', '检索记录必须是 JSON 文件，不能是链接')
+    prior = read(dest) if dest.exists() and dest.stat().st_size else []
+    check(isinstance(prior, list) and all(isinstance(r, dict) and 'scene' in r and 'attempts' in r for r in prior),
+          '输出位置已有其他内容，请用本项目的检索结果路径')
+    merged = {r['scene']: r for r in prior} if only else {}
+    merged.update({r['scene']: r for r in jobs})
+    dump(dest, [merged[n] for n in sorted(merged)])
+    return dict(scenes=len(jobs), status=dict(Counter(r['status'] for r in jobs)))
+
+
 @lru_cache(maxsize=128)
 def inspect(file):
     from asset_index import kind, probe, sha256
     medium = kind(file)
     check(medium in ('image', 'video'), '只接受图片或视频：' + file.name)
-    info = probe(file)
+    if medium == 'video' and file.suffix.lower() in ('.webm', '.mkv'):
+        from directing import probe as track_probe
+        video = track_probe(file)
+        check(video['video'] and video['video_s'] > 0, '没有可定时的视频流：' + file.name)
+        info = dict(size=[video['width'], video['height']], duration=video['video_s'])
+    else:
+        info = probe(file)
     if medium == 'image':
         subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-xerror', '-i', str(file),
                         '-frames:v', '1', '-f', 'null', '-'], timeout=45, check=True)
@@ -257,6 +291,8 @@ def visual_record(root, scene, n, mat):
     file = (root/name).resolve()
     check(root in file.parents and file.is_file(), '素材缺失或不在项目中：' + name)
     info = inspect(file)
+    if 'sha256' in mat:
+        check(mat['sha256'] == info['sha256'], '登记的素材指纹与原件不符：' + name)
     sign = signal(str(file))
     ai = origin in ('ai-image','ai-video')
     synthetic = ai or origin == 'motion'
@@ -304,38 +340,73 @@ def visual_record(root, scene, n, mat):
                 rights_note=mat.get('rights_note',''), license_url=receipt.get('license_url',''), **info)
 
 
-def verify(board, out):
+def verify(board, out=None, root=None, plan=None):
     from asset_index import dump, write_text
     obj = read(board)
-    root = board.resolve().parent
-    rows = []
+    root = (Path(root) if root else board.parent).resolve()
+    check(isinstance(obj, dict) and isinstance(obj.get('scenes'), list) and obj['scenes'],
+          '需含非空 scenes 数组的分镜对象')
+    if plan is not None:
+        check(board_hash(obj) == plan.get('boardHash') and len(plan['scenes']) == len(obj['scenes']),
+              '分镜已变化，请以本版重新 plan 和复审')
+    effective(obj, {})
+    inspect.cache_clear()
+    signal.cache_clear()
+    rows, modes, online = [], Counter(), []
+    lookup = root/'checks/online.json'
+    if lookup.is_file():
+        check(root in lookup.resolve().parents, '检索记录不能引用工程外文件')
+        online = read(lookup)
+        check(isinstance(online, list), 'checks/online.json 应是 find 的输出')
     clear_frame(obj)
     original = obj.get('primary_source')
     if original:
         raw = (root/original).resolve()
         check(not Path(original).is_absolute() and root in raw.parents and raw.is_file(), '主轨原片不在项目内')
-        from asset_index import kind
+        from asset_index import kind, probe
         check(kind(raw)=='video', '主轨应指向口播视频，不接受图片冒充原片')
+        probe(raw)
     for n, scene in enumerate(obj['scenes'],1):
+        scene = effective(obj, scene)
         task = scene['visual_task']
+        if 'out_in' not in scene or 'out_out' not in scene:
+            from directing import frames_of, number
+            fps = number(obj['fps'])
+            check(1 <= fps <= 120, '分镜帧率异常')
+            a, b = frames_of(scene, fps)
+            scene.update(out_in=a/fps, out_out=b/fps)
+        check(0 <= float(scene['out_in']) < float(scene['out_out']), '第 %d 场时间范围无效' % n)
         clear_frame(scene)
         check(task in (*VISUAL_TASKS, 'viewpoint','pause'), '未知场次种类')
         mats = scene.get('materials',[])
-        main = scene['visual_source']
+        main = scene.get('visual_source')
         check(main and (main=='diagram' or main==obj.get('primary_source') or
                         any(m['path']==main for m in mats)), '第 %d 场主画面未登记' % n)
         records = [visual_record(root,scene,n,m) for m in mats]
+        point = plan['scenes'][n-1] if plan else {}
+        if point.get('insert'):
+            pick = point['decision']['ranked'][0]
+            check(any(r['path'] == 'public/' + point['insert'] and r['sha256'] == pick['sha256']
+                      for r in records), '第 %d 场实际导入的补镜未登记或文件已变化' % n)
         if task in VISUAL_TASKS and 'media_need' in scene:
             need=need_for(scene)
             if need!='either':
-                check(set(NEEDS[need]).issubset({r['kind'] for r in records}),
-                      '第 %d 场缺所需类型，不能用静图冒充视频' % n)
+                present = {r['kind'] for r in records}
+                if original and main == original:
+                    present.add('video')
+                check(set(NEEDS[need]).issubset(present),
+                      '第 %d 场缺所需类型 %s，不能用静图冒充视频' % (n, need))
         for record in records:
-            if obj.get('allow_generation',True) is not True or scene.get('allow_generation',True) is not True:
+            if not scene['allow_generation']:
                 check(record['origin'] not in ('ai-image','ai-video','motion'), '此场禁用生成素材')
-            if obj.get('allow_web',True) is not True or scene.get('allow_web',True) is not True:
+            if not scene['allow_web']:
                 check(record['via']!='web', '此场禁用网络取材')
+        modes[verify_scene(obj, scene, n, records, online)] += 1
         rows.extend(records)
+    summary = {'scenes': len(obj['scenes']), 'records': len(rows), 'sourcing': dict(modes),
+               'unique_files': {via: len({r['sha256'] for r in rows if r['via'] == via}) for via in VIA}}
+    if out is None:
+        return summary
     lines = ['# 补充画面来源','', '时间按成片秒数。只列辅助文件，不含原片主轨和工程内直接绘制的图形。','']
     for r in rows:
         lines += ['## %.2f–%.2f 秒 ｜ %s · %s' % (r['at'],r['end'],VIA[r['via']],ORIGIN[r['origin']]),
@@ -349,7 +420,7 @@ def verify(board, out):
         lines += ['- SHA-256：'+r['sha256'],'']
     dump(out/'素材来源.json', rows)
     write_text(out/'素材来源.md', '\n'.join(lines)+'\n')
-    return {'records':len(rows), 'report':str((out/'素材来源.md').resolve())}
+    return dict(summary, report=str((out/'素材来源.md').resolve()))
 
 
 def render(project, entry, composition, dest):
@@ -385,6 +456,7 @@ def main():
     cmds=parser.add_subparsers(dest='mode',required=True)
     p=cmds.add_parser('find',help='实际查询素材，不把口播或库内检索词发往网络')
     p.add_argument('scout',type=Path)
+    p.add_argument('--out',type=Path,help='写检索结果，配合 --only 只更新指定场次')
     p.add_argument('--only',nargs='+',type=int,help='仅补这些场次序号（1 起算）')
     p.add_argument('--limit',type=int,choices=range(1,11),default=4)
     p.add_argument('--allow-attribution',action='store_true')
@@ -396,16 +468,24 @@ def main():
     p=cmds.add_parser('verify',help='检查项目内素材，输出可读的来源清单')
     p.add_argument('board',type=Path)
     p.add_argument('--out',type=Path,required=True)
+    p.add_argument('--root',type=Path,help='素材与 checks 所在目录，默认分镜所在目录')
+    p=cmds.add_parser('check',help='离线检查取材与项目原件，不写文件')
+    p.add_argument('board',type=Path)
+    p.add_argument('--root',type=Path,help='素材与 checks 所在目录，默认分镜所在目录')
     args=parser.parse_args()
     try:
         if args.mode=='find':
+            if args.out:
+                check(args.out.resolve()!=args.scout.resolve(), '检索结果和 scout 输入不能同名')
             result=find(read(args.scout),args.limit,args.allow_attribution,args.only)
+            if args.out:
+                result=save_results(args.out,result,args.only)
         elif args.mode=='render':
             result=render(args.project,args.entry,args.composition,args.dest)
         else:
-            result=verify(args.board,args.out)
+            result=verify(args.board,getattr(args,'out',None),args.root)
         print(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False))
-    except (OSError, ValueError, TypeError, AttributeError, KeyError, subprocess.SubprocessError) as exc:
+    except (OSError, ValueError, TypeError, AttributeError, KeyError, ImportError, subprocess.SubprocessError) as exc:
         parser.exit(1, '取材：'+str(exc)+'\n')
 
 

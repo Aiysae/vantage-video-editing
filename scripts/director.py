@@ -78,7 +78,9 @@ def cli():
     c=command("accept","验证三段试剪、五轮审片、三类减法与修订的事实记录","scan","decisions")
     c.add_argument("--recheck",action="append",default=[],help="所有 repair 改动的复看结果，可多次指定")
     c.add_argument("--trial",action="append",required=True,help="duel 输出，指定三次")
-    c.add_argument("--plan")
+    c.add_argument("--plan",required=True)
+    c.add_argument("--board",type=Path,help="默认取导演表同目录的 storyboard.json")
+    c.add_argument("--root",type=Path,help="与 plan 相同的素材根目录")
     c=command("learn","只记录结构化偏好或通过复审的拍法，不写入公共 Skill")
     identity(c)
     c.add_argument("--base")
@@ -140,7 +142,14 @@ def execute(a):
     if n=="review":return inspect(a.movie,opt(a.plan),a.captions,not a.picture_only)
     if n=="repair":return revise(read(a.plan),read(a.notes))
     if n=="recheck":return compare_repair(a.a,a.b,read(a.plan),a.index,a.focus)
-    if n=="accept":return verdict(read(a.scan),read(a.decisions),[read(x) for x in a.trial],opt(a.plan),[read(x) for x in a.recheck])
+    if n=="accept":
+        from visuals import verify
+        plan=read(a.plan)
+        check(plan.get("boardHash"),"新版验收须先用当前分镜重新 plan 和 review")
+        board=a.board or Path(a.plan).resolve().parent/"storyboard.json"
+        audit=verify(board,root=a.root,plan=plan)
+        result=verdict(read(a.scan),read(a.decisions),[read(x) for x in a.trial],plan,[read(x) for x in a.recheck])
+        return dict(result,sourcing=audit)
     if n=="learn":return store_preference(opt(a.base),a.scope,a.goal,a.mode,a.project_id,a.set,
                                          a.confirmed,a.shot,opt(a.plan),opt(a.review),a.movie)
     if n=="recall":return recall(read(a.memory),a.project_id,a.mode,a.goal)

@@ -5,7 +5,7 @@
   "durationInFrames": 900,
   "source": "assets/source.mp4",
   "subjectFramesDir": "",
-  "version": "3.1.0",
+  "version": "3.1.1",
   "mode": "live",
   "clock": "source",
   "state": "scaffold",

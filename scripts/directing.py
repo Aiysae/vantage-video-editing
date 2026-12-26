@@ -8,7 +8,7 @@ import re
 import subprocess
 from fractions import Fraction
 
-VERSION = "3.1.0"
+VERSION = "3.1.1"
 SCRIPTS = Path(__file__).resolve().parent
 GOALS = {"showcase": "看见差异", "explain": "复述原因", "trust": "相信当事人", "action": "完成下一步"}
 TASKS = ("viewpoint", "pause", "data", "operation", "evidence", "illustration")
@@ -93,6 +93,26 @@ def local(root,path):
     return p
 
 
+def webm_span(path, index, fps):
+    """Measure just the picture timeline. WebM often omits stream.duration and audio can run longer."""
+    result=subprocess.run(["ffprobe","-v","error","-select_streams",str(index),
+                           "-show_entries","packet=pts_time,duration_time","-of","compact=p=0:nk=1",str(path)],
+                          capture_output=True,text=True,timeout=120)
+    check(not result.returncode,"ffprobe: "+result.stderr[-300:])
+    first,last=math.inf,-math.inf
+    for row in result.stdout.splitlines():
+        fields=row.split("|",2)
+        try:stamp=float(fields[0])
+        except ValueError:continue
+        if not math.isfinite(stamp):continue
+        try:length=float(fields[1])
+        except (IndexError,ValueError):length=0
+        if not math.isfinite(length) or length<=0:
+            length=1/fps if fps>0 else 0
+        first,last=min(first,stamp),max(last,stamp+length)
+    return round(last-first,6) if last>first else 0.0
+
+
 def probe(path):
     p=file(path)
     r=subprocess.run(["ffprobe","-v","error","-show_format","-show_streams","-of","json",str(p)],
@@ -112,10 +132,16 @@ def probe(path):
     def rate(value):
         try:return float(Fraction(value))
         except (ValueError,TypeError,ZeroDivisionError):return 0.0
+    fps=rate(v.get("avg_frame_rate",""))
+    video_s=duration(v)
+    if v and "webm" in obj["format"].get("format_name","").split(","):
+        fps=fps or rate(v.get("r_frame_rate",""))
+        if not video_s:
+            video_s=webm_span(p,v["index"],fps)
     return dict(width=w,height=h,rotation=int(float(angle)),video=v.get("codec_name"),
-                fps=rate(v.get("avg_frame_rate","")),frames=int(v["nb_frames"]) if str(v.get("nb_frames","")).isdecimal() else 0,
+                fps=fps,frames=int(v["nb_frames"]) if str(v.get("nb_frames","")).isdecimal() else 0,
                 audio=a.get("codec_name"),channels=a.get("channels",0),hz=int(a.get("sample_rate",0)),
-                duration=duration(obj["format"]),audio_s=duration(a),video_s=duration(v),
+                duration=duration(obj["format"]),audio_s=duration(a),video_s=video_s,
                 video_start=duration(v,"start_time"),audio_start=duration(a,"start_time"),
                 subtitle=any(s["codec_type"]=="subtitle" for s in streams))
 
@@ -214,7 +240,11 @@ def choose_slot(samples,vertical,subtitle=None,reserved=()):
 def rank(candidates,task,policy=None,directory=None):
     """Rate observed alternatives. A high beauty score can never make fiction evidence."""
     from medium import context, enrich
+    from sourcing import primary, reviewed
     policy=policy or {}
+    scene=dict(policy,visual_task=task)
+    require_original=(task=="evidence" or policy.get("original_required")
+                      or (policy.get("source_ref") and primary(scene) and not reviewed(scene)))
     check(task in TASKS,"未知画面任务")
     ctx=context(policy,task)
     ranked=[];cache={}
@@ -230,7 +260,7 @@ def rank(candidates,task,policy=None,directory=None):
             refusals.append("权限、隐私、来源或实际观看未通过")
         if origin not in ("capture","record","stock","ai-image","ai-video","motion","diagram","source"):
             refusals.append("来源不明")
-        if task=="evidence" and (origin not in ("source","record","capture") or not isinstance(c.get("basis"),str) or not c["basis"].strip()):
+        if require_original and (origin not in ("source","record","capture") or not isinstance(c.get("basis"),str) or not c["basis"].strip()):
             refusals.append("举证需一手资料与依据；将演绎改为示意")
         if task=="data" and not ((isinstance(c.get("basis"),str) and c["basis"].strip()) or c.get("demo") is True):
             refusals.append("数据未注明出处或演示性质")
@@ -300,6 +330,7 @@ def clamp(x):
 
 def compile_plan(board,mode,goal,style=None,actor=None,prefs=None,root=None):
     from medium import intention, brief
+    from sourcing import board_hash, effective, mode_for, original_ok, reviewed
     check(mode in MODES and goal in GOALS,"先判输入和目标")
     style=style or (prefs or {}).get("style") or DEFAULT_LOOK[goal]
     check(style in LOOKS,"未知美术方向")
@@ -356,8 +387,14 @@ def compile_plan(board,mode,goal,style=None,actor=None,prefs=None,root=None):
         check(0<=hold<=b-anchor,sid+" 读图停留超出本场")
         if task in ("evidence","data","operation") and hold<target and not s.get("hold_reason"):
             alerts.append([sid,"确认结果跨镜继续或提早落定",hold,target])
-        if task in ("data","evidence") and not s.get("source_ref") and (task=="evidence" or s.get("demo") is not True):
-            alerts.append([sid,"补核实物/数值来源；示意不可当举证"])
+        scoped=effective(board,s)
+        source_mode=mode_for(scoped,board.get("primary_source"))
+        if source_mode=="primary":
+            if not s.get("source_ref") or not (original_ok(s,board.get("primary_source"),s.get("materials",[]))
+                                               or (task!="evidence" and reviewed(s))):
+                alerts.append([sid,"核对原页或操作实录并登记原件；链接和演绎不能举证"])
+        elif source_mode=="compare" and not (s.get("public_queries") or s.get("reviewed_urls")):
+            alerts.append([sid,"补脱敏 public_queries，执行 scout 和 find，再决定是否创作"])
         if task=="pause" and words:alerts.append([sid,"留白含台词：核对该词能否听清"])
         high=(high+b-a) if curves["visual"]>=4 else 0
         if high>fps*12 and not s.get("hold_reason"):
@@ -365,9 +402,8 @@ def compile_plan(board,mode,goal,style=None,actor=None,prefs=None,root=None):
         if last.get("subject")==subject and last.get("action")==action:
             alerts.append([sid,"连续构图没有新动作"])
         policy=dict(spoken_text=words,visual_intent=intent,live=live,span_frames=b-a,fps=fps)
-        for field in ("allow_generation","allow_web"):
-            check(all(type(owner.get(field,True)) is bool for owner in (board,s)),field+" 必须是布尔值")
-            policy[field]=board.get(field,True) and s.get(field,True)
+        policy.update(allow_generation=scoped["allow_generation"],allow_web=scoped["allow_web"],
+                      original_required=source_mode=="primary" and (task=="evidence" or not reviewed(s)))
         decision=rank(s["candidates"],task,policy,root) if s.get("candidates") else None
         medium=brief(intent,decision,live)
         if intent=="elapsed" and medium["selected"] not in ("footage","hybrid") and not s.get("medium_reason"):
@@ -378,7 +414,7 @@ def compile_plan(board,mode,goal,style=None,actor=None,prefs=None,root=None):
         if decision and decision["pick"] is None:alerts.append([sid,"无合格素材，改拍/示意/真人留白"])
         gap=curves["information"]+curves["emotion"]+abs(energy-last.get("energy",energy))
         handoff="hold" if live and task in ("pause","viewpoint") else ("match" if last.get("subject")==subject else "cut")
-        point=dict(id=sid,start=a,end=b,anchor=anchor,anchorType="marked" if "anchor_frame" in s else "estimate",
+        point=dict(id=sid,start=a,end=b,sourcing=source_mode,anchor=anchor,anchorType="marked" if "anchor_frame" in s else "estimate",
                    energy=energy,curves=curves,task=task,focus=focus,subject=subject,action=action,hold=hold,
                    live=live,handoff=handoff,verb=verb,staging=LANGUAGE[verb],decision=decision,medium=medium,
                    sound=s.get("voice_intent") or ("原声与底噪，留尾韵" if live else motif),
@@ -442,6 +478,6 @@ def compile_plan(board,mode,goal,style=None,actor=None,prefs=None,root=None):
             win.update(start=a,end=b)
             if win["role"]=="hard":
                 win["scene"]=next(s["id"] for s in agenda if s["start"]<=(a+b)//2<s["end"])
-    return dict(version=VERSION,mode=mode,clock=authority,goal=goal,criterion=GOALS[goal],style=style,
+    return dict(version=VERSION,boardHash=board_hash(board),mode=mode,clock=authority,goal=goal,criterion=GOALS[goal],style=style,
                 fps=fps,frames=total,width=width,height=height,palette=dict(background=bg,foreground=fg,accent=accent,counter=counter),
                 scenes=agenda,trials=windows,alerts=alerts,preferences=prefs or {})
